@@ -221,11 +221,22 @@ h1 {
   overflow: visible;
   filter: drop-shadow(0 5px 18px #03070dec) drop-shadow(0 1px 2px #000);
 }
+.wordmark-sweep {
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   .word {
     transform-origin: center;
     animation: wordmark-enter 820ms cubic-bezier(.2, .75, .3, 1) both;
   }
+  .wordmark-sweep {
+    animation: wordmark-sweep 1.35s ease-in-out .42s both;
+  }
+}
+@keyframes wordmark-sweep {
+  0% { opacity: 0; transform: translateX(-235px); }
+  18%, 82% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(1100px); }
 }
 @keyframes wordmark-enter {
   from {

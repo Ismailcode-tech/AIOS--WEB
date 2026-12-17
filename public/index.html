@@ -12,7 +12,7 @@
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/display.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="style.css?v=13" />
+    <link rel="stylesheet" href="style.css?v=14" />
     <script src="field.js?v=9" defer></script>
     <script src="machine.js?v=6" defer></script>
     <script src="studies.js?v=9" defer></script>
@@ -57,7 +57,7 @@
           <h1>
             <span aria-hidden="true" class="stage">In development</span>
             <span class="sr">AIOS</span>
-            <svg class="word" viewBox="-4 -3 1024 300" aria-hidden="true" fill-rule="evenodd">
+            <svg class="word" viewBox="-4 -3 1028 304" aria-hidden="true" fill-rule="evenodd">
               <defs>
                 <g id="wordmark-letters">
                   <path d="M0 270 111 5H196L308 270H233L213 218H92L71 270ZM112 165H192L152 61Z" />
@@ -81,10 +81,20 @@
                 <linearGradient id="wordmark-depth" x1="0" y1="0" x2="185" y2="275" gradientUnits="userSpaceOnUse">
                   <stop offset="0" stop-color="#876954" />
                   <stop offset=".55" stop-color="#4e4038" />
-                  <stop offset="1" stop-color="#29282c" />
+                  <stop offset="1" stop-color="#514038" />
+                </linearGradient>
+                <clipPath id="wordmark-face">
+                  <use href="#wordmark-letters" clip-rule="evenodd" />
+                </clipPath>
+                <linearGradient id="wordmark-light">
+                  <stop offset="0" stop-color="#fff7e5" stop-opacity="0" />
+                  <stop offset=".5" stop-color="#fff7e5" stop-opacity=".44" />
+                  <stop offset="1" stop-color="#fff7e5" stop-opacity="0" />
                 </linearGradient>
               </defs>
               <g fill="url(#wordmark-depth)" stroke="url(#wordmark-depth)" stroke-width="4.5" stroke-linejoin="round">
+                <use href="#wordmark-letters" x="16" y="24" />
+                <use href="#wordmark-letters" x="14" y="21" />
                 <use href="#wordmark-letters" x="12" y="18" />
                 <use href="#wordmark-letters" x="10" y="15" />
                 <use href="#wordmark-letters" x="8" y="12" />
@@ -93,6 +103,11 @@
                 <use href="#wordmark-letters" x="2" y="3" />
               </g>
               <use href="#wordmark-letters" fill="url(#wordmark-finish)" stroke="url(#wordmark-edge)" stroke-width="1.6" stroke-linejoin="round" />
+              <g clip-path="url(#wordmark-face)">
+                <g class="wordmark-sweep">
+                  <rect x="0" y="-15" width="230" height="310" transform="skewX(-17)" fill="url(#wordmark-light)" />
+                </g>
+              </g>
             </svg>
           </h1>
         </div>
