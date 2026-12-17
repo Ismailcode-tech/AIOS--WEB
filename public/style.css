@@ -221,6 +221,22 @@ h1 {
   overflow: visible;
   filter: drop-shadow(0 5px 18px #03070dec) drop-shadow(0 1px 2px #000);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    transform-origin: center;
+    animation: wordmark-enter 820ms cubic-bezier(.2, .75, .3, 1) both;
+  }
+}
+@keyframes wordmark-enter {
+  from {
+    opacity: .54;
+    transform: perspective(950px) translateY(12px) rotateX(8deg) rotateY(-6deg) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .hero-caption {
   position: absolute;
   top: calc(50% + min(10.9vw, 17.5svh));
