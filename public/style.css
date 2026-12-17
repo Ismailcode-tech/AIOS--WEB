@@ -219,6 +219,7 @@ h1 {
   fill: #fdf9f5;
   stroke: none;
   overflow: visible;
+  filter: drop-shadow(0 5px 18px #03070dec) drop-shadow(0 1px 2px #000);
 }
 .hero-caption {
   position: absolute;
@@ -347,6 +348,7 @@ textarea {
 
 #front {
   mix-blend-mode: normal;
+  opacity: .48;
   mask-image:
     linear-gradient(90deg, transparent 14%, #000 23% 30%, transparent 36% 50%, #000 59% 66%, transparent 71%),
     linear-gradient(transparent 18%, black 28% 61%, transparent 72%);
@@ -2061,6 +2063,14 @@ dialog h2 {
 .hero-caption,
 .explore {
   z-index: 1;
+}
+.hero-caption > p:first-of-type {
+  font-weight: 650;
+  letter-spacing: -.04em;
+}
+.hero-actions .pilot {
+  border: 1px solid #ffb383;
+  box-shadow: 0 2px 14px #1509028c, inset 0 1px 0 #ffd1b36b;
 }
 .hero-caption:before {
   inset: -18% -10% -36%;
