@@ -57,15 +57,34 @@
           <h1>
             <span aria-hidden="true" class="stage">In development</span>
             <span class="sr">AIOS</span>
-            <svg class="word" viewBox="0 0 1000 275" aria-hidden="true" fill-rule="evenodd">
-              <path d="M0 270 111 5H196L308 270H233L213 218H92L71 270ZM112 165H192L152 61Z" />
-              <path d="M320 5H389V270H320Z" />
-              <path
-                d="M559 0C646 0 708 52 708 137.5S646 275 559 275 410 223 410 137.5 472 0 559 0ZM559 58C511 58 481 88 481 137.5S511 217 559 217 637 187 637 137.5 607 58 559 58Z"
-              />
-              <path
-                d="M993 87H922C920 63 896 52 857 52 819 52 799 62 799 79 799 95 815 98 844 102L900 109C967 117 1000 138 1000 188 1000 246 946 275 862 275 772 275 722 244 719 181H791C794 210 819 222 865 222 904 222 929 213 929 195 929 180 915 175 876 170L822 163C760 155 728 135 728 87 728 30 781 0 858 0 936 0 989 27 993 87Z"
-              />
+            <svg
+              class="word"
+              viewBox="0 0 1000 275"
+              aria-hidden="true"
+              fill-rule="evenodd"
+              style="filter: drop-shadow(0 2px 1px #080b11c9) drop-shadow(0 4px 12px #080b11bd)"
+            >
+              <defs>
+                <linearGradient id="wordmark-finish" x1="0" x2="0" y1="0" y2="275" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#fffaf3" />
+                  <stop offset=".48" stop-color="#f2ebe3" />
+                  <stop offset="1" stop-color="#ccb9a9" />
+                </linearGradient>
+                <linearGradient id="wordmark-edge" x1="0" x2="0" y1="0" y2="275" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".9" />
+                  <stop offset="1" stop-color="#f4b68f" stop-opacity=".5" />
+                </linearGradient>
+              </defs>
+              <g fill="url(#wordmark-finish)" stroke="url(#wordmark-edge)" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M0 270 111 5H196L308 270H233L213 218H92L71 270ZM112 165H192L152 61Z" />
+                <path d="M320 5H377L389 17V270H332L320 258Z" />
+                <path
+                  d="M559 0C646 0 708 52 708 137.5S646 275 559 275 410 223 410 137.5 472 0 559 0ZM559 58C511 58 481 88 481 137.5S511 217 559 217 637 187 637 137.5 607 58 559 58Z"
+                />
+                <path
+                  d="M993 87H922C920 63 896 52 857 52 819 52 799 62 799 79 799 95 815 98 844 102L900 109C967 117 1000 138 1000 188 1000 246 946 275 862 275 772 275 722 244 719 181H791C794 210 819 222 865 222 904 222 929 213 929 195 929 180 915 175 876 170L822 163C760 155 728 135 728 87 728 30 781 0 858 0 936 0 989 27 993 87Z"
+                />
+              </g>
             </svg>
           </h1>
         </div>
