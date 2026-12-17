@@ -348,7 +348,7 @@ textarea {
 
 #front {
   mix-blend-mode: normal;
-  opacity: .48;
+  filter: opacity(.48);
   mask-image:
     linear-gradient(90deg, transparent 14%, #000 23% 30%, transparent 36% 50%, #000 59% 66%, transparent 71%),
     linear-gradient(transparent 18%, black 28% 61%, transparent 72%);
