@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="120 10 316 362">
+<title>AIOS phoenix</title>
+<defs>
+<linearGradient id="fire" x2=".18" y2="1">
+<stop stop-color="#fff27b"/><stop offset=".16" stop-color="#ffd400"/><stop offset=".36" stop-color="#ff7a00"/><stop offset=".6" stop-color="#ff3300"/><stop offset=".83" stop-color="#fb104b"/><stop offset="1" stop-color="#ff09ac"/>
+</linearGradient>
+<linearGradient id="outer" x1=".1" x2=".95" y2=".38">
+<stop stop-color="#ff20cc"/><stop offset=".4" stop-color="#f90054"/><stop offset=".88" stop-color="#ff4500"/><stop offset="1" stop-color="#ff9600"/>
+</linearGradient>
+<linearGradient id="tail" x2="0" y2="1">
+<stop stop-color="#ff3b00"/><stop offset=".55" stop-color="#ff6500"/><stop offset="1" stop-color="#fc05ad"/>
+</linearGradient>
+<g id="wing">
+<path fill="url(#fire)" d="M201 13C149 62 151 94 196 119Q211 127 215 137Q227 167 254 177Q273 184 261 210Q280 189 262 170Q235 154 232 137C222 103 160 119 201 13Z"/>
+<path fill="url(#fire)" d="M146 52Q126 119 188 133Q151 119 146 52M150 73Q159 102 201 124C222 137 207 145 242 169Q222 163 213 144C205 125 162 134 150 73"/>
+<path fill="url(#outer)" d="M126 97Q128 160 193 157C209 158 208 175 239 176C209 168 214 152 194 147Q147 137 126 97M124 142Q161 221 226 181C183 192 206 172 176 170Q146 170 124 142"/>
+<path fill="url(#outer)" d="M145 194Q179 226 214 215Q230 206 247 198C217 206 214 211 193 201Q164 207 145 194"/>
+<path fill="#ff174e" d="M211 210Q196 220 173 215Q201 225 216 216L246 198Q223 205 211 210M223 220Q236 198 246 194Q223 205 219 217L211 225H196V229L214 227Z"/>
+<path fill="#fd4205" d="M146 150Q160 160 193 160Q202 161 212 171C202 165 199 163 189 163Q160 163 146 150"/>
+<path fill="url(#fire)" d="M195 70C184 104 226 111 232 136Q230 122 210 105Q192 90 195 70M187 174C208 189 237 175 249 180Q277 191 251 217C271 176 236 184 215 185Q191 185 187 174"/>
+<path fill="none" stroke="url(#fire)" stroke-width="3.2" d="M195 70C187 111 227 102 233 142M145 110Q165 136 190 135L212 151M176 115Q201 125 211 140M146 152Q165 162 193 162L211 178M184 175L194 190H222M169 196H203L222 189M196 227H210L241 204M216 231L224 225L238 206"/>
+<g fill="#ffc04a"><circle cx="195" cy="70" r="4.5"/><circle cx="145" cy="110" r="4"/><circle cx="176" cy="115" r="3.6"/><circle cx="146" cy="152" r="4"/><circle cx="184" cy="175" r="4"/><circle cx="169" cy="196" r="4"/></g>
+<g fill="#ff0a94"><circle cx="196" cy="227" r="4"/><circle cx="216" cy="231" r="4"/></g>
+<path fill="url(#tail)" d="M271 198Q261 226 237 254Q211 274 216 293Q216 279 244 258L261 237Q265 259 241 271Q222 286 236 321Q229 293 252 272Q267 259 267 238Z"/>
+<path fill="url(#outer)" d="M266 200Q258 211 231 258Q240 244 258 231Z"/>
+<path fill="none" stroke="url(#tail)" stroke-width="4" d="M247 313V287L265 262L271 219M258 334V285L268 275L271 240M268 343V292"/>
+<g fill="#ff1ca4"><circle cx="247" cy="313" r="4.5"/><circle cx="258" cy="334" r="4.5"/><circle cx="268" cy="343" r="4.5"/></g>
+<circle cx="268" cy="292" r="4" fill="#ffc03c"/>
+</g>
+</defs>
+<use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(556) scale(-1 1)"/>
+<path fill="url(#fire)" d="M250 72Q256 91 277 91Q292 91 296 98Q309 102 310 110Q286 104 282 121C278 138 318 147 285 195Q277 206 277 235C272 198 305 172 280 146Q290 174 261 218Q257 224 252 229C294 154 234 154 280 110Q253 127 247 145Q250 122 266 115Q251 116 242 108Q259 115 274 103Q251 111 243 89Q251 99 267 98Q252 93 250 72Z"/>
+<path fill="#ffbb14" d="M277 205Q293 163 278 138Q266 115 289 110Q273 119 285 139Q301 162 277 205M277 220H280L280 364H276Z"/>
+<path fill="#7d2110" d="M277 98L292 100Q285 105 277 98"/>
+<circle cx="278" cy="364" r="5" fill="#ffbe25"/>
+</svg>

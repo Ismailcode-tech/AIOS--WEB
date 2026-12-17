@@ -1,0 +1,14 @@
+node_modules/
+public/machine.js
+.env
+.env.*
+.vercel/
+.private/
+*.ndjson
+*.log
+*.pem
+*.key
+.npmrc
+*.zip
+*.bundle
+.DS_Store

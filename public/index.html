@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070606" />
+    <title>AIOS — CPU and memory for Linux servers</title>
+    <meta
+      name="description"
+      content="Explore how AIOS shares CPU time and memory on Linux servers. See two lab tests and discuss a pilot."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/display.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="style.css?v=11" />
+    <script src="field.js?v=9" defer></script>
+    <script src="machine.js?v=6" defer></script>
+    <script src="studies.js?v=9" defer></script>
+    <script src="site.js?v=12" defer></script>
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+        <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M6 4 20 12 6 20Z" fill="currentColor" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3" /></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" /></symbol>
+      </defs>
+    </svg>
+    <header>
+      <a class="brand" href="#top" aria-label="AIOS home"><img src="mark.svg" alt="" /></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#platform">Platform</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#safety">Safety</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button class="contact" data-contact>
+        Discuss a pilot <svg><use href="#diagonal" /></svg>
+      </button>
+      <button class="menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+    <div id="machine" aria-hidden="true"><canvas></canvas></div>
+    <div id="space" aria-hidden="true">
+      <canvas id="glow" width="380" height="240"></canvas><canvas id="field"></canvas>
+    </div>
+    <main class="intro">
+      <section id="top">
+        <div class="monument">
+          <h1>
+            <span aria-hidden="true" class="stage">In development</span>
+            <span class="sr">AIOS</span>
+            <svg class="word" viewBox="0 0 1000 275" aria-hidden="true" fill-rule="evenodd">
+              <path d="M0 270 111 5H196L308 270H233L213 218H92L71 270ZM112 165H192L152 61Z" />
+              <path d="M320 5H389V270H320Z" />
+              <path
+                d="M559 0C646 0 708 52 708 137.5S646 275 559 275 410 223 410 137.5 472 0 559 0ZM559 58C511 58 481 88 481 137.5S511 217 559 217 637 187 637 137.5 607 58 559 58Z"
+              />
+              <path
+                d="M993 87H922C920 63 896 52 857 52 819 52 799 62 799 79 799 95 815 98 844 102L900 109C967 117 1000 138 1000 188 1000 246 946 275 862 275 772 275 722 244 719 181H791C794 210 819 222 865 222 904 222 929 213 929 195 929 180 915 175 876 170L822 163C760 155 728 135 728 87 728 30 781 0 858 0 936 0 989 27 993 87Z"
+              />
+            </svg>
+          </h1>
+        </div>
+        <div class="hero-caption">
+          <span class="sr">In development</span>
+          <p>Share CPU time and memory across Linux applications.</p>
+          <p class="buyer">
+            For hosting teams investigating slow responses on shared servers.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="button pilot" data-contact>
+              Discuss a pilot <svg aria-hidden="true"><use href="#diagonal" /></svg>
+            </button>
+            <a href="#benchmarks"
+              >View benchmarks <svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <a class="explore" href="#platform" aria-label="Explore AIOS">
+          <svg viewBox="0 0 24 32"><path d="M12 1v28m-10-10 10 10 10-10" /></svg>
+        </a>
+      </section>
+      <section id="platform">
+        <div class="chapter platform">
+          <div class="pitch">
+            <h2>
+              <span class="line">Every resource.</span>
+              <span class="line thrust">One <em>intelligence.</em></span>
+            </h2>
+            <p>
+              We’ve tested <strong>CPU and memory</strong> in the lab. Explore what’s next for the other four resources.
+            </p>
+          </div>
+          <div class="wheel" role="group" aria-label="Server resources">
+            <button>CPU</button><button>Memory</button><button>Storage</button><button>Network</button
+            ><button>Power</button><button>GPU</button>
+          </div>
+          <div class="specimen">
+            <div class="grab" role="img" aria-label="CPU time">
+              <div class="study"><img alt="" draggable="false" /><canvas></canvas></div>
+              <div class="study-key"><span class="key-a"></span><span class="key-b"></span></div>
+            </div>
+            <div class="caption">
+              <button class="back round" aria-label="Previous resource">
+                <svg class="left"><use href="#arrow" /></svg>
+              </button>
+              <div aria-live="polite">
+                <span class="maturity"></span>
+                <h3></h3>
+                <p></p>
+              </div>
+              <button class="forward round" aria-label="Next resource">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="benchmarks" aria-labelledby="measured">
+        <div class="chapter evidence">
+          <h2 id="measured">
+            <span class="line">Measured on</span> <span class="line thrust">real <em>workloads.</em></span>
+          </h2>
+          <p class="context">
+            Two separate lab tests on one Linux server. We measured p99 latency before and after each change.
+          </p>
+          <div class="tests">
+            <article>
+              <h3>LLM inference</h3>
+              <p>When applications competed for CPU time</p>
+              <div class="result"><strong>≈45%</strong> lower p99 latency</div>
+              <dl>
+                <div>
+                  <dt>Before</dt>
+                  <dd><i aria-hidden="true" style="--extent: 100%"></i>68.814 s</dd>
+                </div>
+                <div>
+                  <dt>After</dt>
+                  <dd><i aria-hidden="true" style="--extent: 54.9641%"></i>37.823 s</dd>
+                </div>
+              </dl>
+            </article>
+            <article>
+              <h3>PostgreSQL</h3>
+              <p>When memory was scarce</p>
+              <div class="result"><strong>≈98.5%</strong> lower p99 latency</div>
+              <dl>
+                <div>
+                  <dt>Before</dt>
+                  <dd><i aria-hidden="true" style="--extent: 100%"></i>395.15 ms</dd>
+                </div>
+                <div>
+                  <dt>After</dt>
+                  <dd><i aria-hidden="true" style="--extent: 1.5083%"></i>5.96 ms</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <details class="method">
+            <summary>How we tested</summary>
+            <p>
+              In one test, we gave inference more CPU time. In the other, we gave PostgreSQL more memory.
+              Each chart uses its own starting point. P99 is the response time that 99% of requests met or beat.
+            </p>
+            <p>
+              We didn’t test whether ongoing adjustments beat a permanent change. Results depend on the
+              workload. These tests don’t show energy savings, extra capacity or how other applications fared.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="safety">
+        <div class="chapter experiment">
+          <div class="explain">
+            <p class="sim-note">Simulated workload · Illustrative data</p>
+            <h2>
+              <span class="line">Push it past</span> <span class="line thrust">the <em>limit.</em></span>
+            </h2>
+            <p>
+              Raise the batch job’s CPU share. If the API’s p99 latency exceeds
+              <strong>50 milliseconds</strong>, the example restores the previous share.
+            </p>
+          </div>
+          <div class="instrument">
+            <div class="measure-label" id="api-metric">API p99 latency</div>
+            <div class="value">
+              <output id="latency" aria-label="API p99 latency in milliseconds" aria-live="off">32</output
+              ><small>ms</small>
+            </div>
+            <div class="status" aria-live="polite"></div>
+          </div>
+          <div class="plot">
+            <span id="threshold">50 ms threshold</span
+            ><svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="tuner">
+            <label for="load">Batch CPU share <output id="percent">20%</output></label>
+            <input type="range" min="15" max="50" step="1" value="20" id="load" aria-describedby="threshold" />
+            <div class="ends"><span>15%</span><span>50%</span></div>
+            <button id="simulate">
+              Play example <svg><use href="#play" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="architecture">
+        <div class="chapter machine">
+          <div class="manual">
+            <h2>
+              <span class="line">Inside <em>AIOS.</em></span>
+            </h2>
+            <p>Select a layer to see how AIOS works.</p>
+            <div class="parts" role="group" aria-label="Architecture layers">
+              <button>
+                <span>Fleet</span
+                ><span
+                  >Planned. Compare tests and review changes across servers.</span
+                >
+              </button>
+              <button>
+                <span>Server agent</span
+                ><span
+                  >Prototype. The agent suggests changes when resources run short. Safety checks can block them.</span
+                >
+              </button>
+              <button>
+                <span>Linux &amp; hardware</span
+                ><span
+                  >Lab tested. We adjusted CPU and memory. Linux stayed in control of the server.</span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="engine"><svg id="assembly" viewBox="0 0 760 730" aria-hidden="true"></svg></div>
+        </div>
+      </section>
+      <section id="faq">
+        <div class="chapter faq">
+          <div class="contact-block" aria-hidden="true"></div>
+          <div class="answers">
+            <h2><span class="line">FAQ</span></h2>
+            <div class="questions">
+              <details name="faq">
+                <summary>Is AIOS ready for production?</summary>
+                <p>No. AIOS is in development. We’ve tested it on one Linux server in the lab.</p>
+              </details>
+              <details name="faq">
+                <summary>What has been tested so far?</summary>
+                <p>We tested CPU and memory. Storage, networking, GPU and fleet controls are planned. We’re researching power management.</p>
+              </details>
+              <details name="faq">
+                <summary>How does AIOS fit with Kubernetes?</summary>
+                <p>Kubernetes decides where applications run. AIOS focuses on how they share one server. Integration is planned.</p>
+              </details>
+              <details name="faq">
+                <summary>Can I evaluate AIOS on standalone Linux?</summary>
+                <p>Yes, on a test server. We’d check compatibility and how your applications are isolated first.</p>
+              </details>
+              <details name="faq">
+                <summary>Can we start in observation-only mode?</summary>
+                <p>Yes. A pilot would start by measuring performance and reviewing suggestions without changing the server.</p>
+              </details>
+              <details name="faq">
+                <summary>What privileges does it need?</summary>
+                <p>Observation needs read access to performance data. Changes need separate permission.</p>
+              </details>
+              <details name="faq">
+                <summary>What if the agent stops?</summary>
+                <p>Linux keeps running. Earlier changes may stay in place, so test how to undo them before you start.</p>
+              </details>
+              <details name="faq">
+                <summary>Does data leave the host?</summary>
+                <p>The prototype reads data locally. Before a pilot, we’d agree on what to collect, share and keep.</p>
+              </details>
+              <details name="faq">
+                <summary>How would a pilot work?</summary>
+                <p>Pick a workload and a response time target. Measure performance first, then plan a small test and how to reverse it.</p>
+              </details>
+            </div>
+          </div>
+          <footer id="pilot">
+            <div>
+              <h2>Let’s evaluate your infrastructure.</h2>
+              <p>Which application slows down, and how fast should it respond?</p>
+              <a class="inbox" href="mailto:aios.gruop@gmail.com">aios.gruop@gmail.com</a>
+            </div>
+            <button type="button" class="button pilot" data-contact>
+              Discuss a pilot <svg aria-hidden="true"><use href="#diagonal" /></svg>
+            </button>
+          </footer>
+          <a class="return" href="#top"
+            >Back to top <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <button class="motion" aria-label="Pause animation">
+      <svg><use href="#pause" /></svg>
+    </button>
+    <dialog aria-labelledby="contact-title">
+      <button class="round close" aria-label="Close">
+        <svg><use href="#close" /></svg>
+      </button>
+      <h2 id="contact-title">Discuss a pilot<span>.</span></h2>
+      <form>
+        <label
+          >Work email<input
+            name="email"
+            autocomplete="email"
+            type="email"
+            required
+            maxlength="254"
+            placeholder="you@company.com"
+        /></label>
+        <label
+          >Message<textarea
+            name="message"
+            rows="4"
+            required
+            maxlength="3000"
+            placeholder="What would you test? How fast should it respond?"
+          ></textarea>
+        </label>
+        <p class="privacy">
+          We use your email and message to discuss a pilot. Please omit sensitive data.
+        </p>
+        <p class="delivery-note" id="mail-mode">Open the draft and press Send in your email app.</p>
+        <button class="button primary" type="submit" aria-describedby="mail-mode">
+          <span>Prepare email</span> <svg><use href="#arrow" /></svg>
+        </button>
+        <p class="error" role="alert"></p>
+      </form>
+      <div class="thanks" hidden>
+        <p role="status" tabindex="-1"></p>
+        <div class="draft" hidden>
+          <a class="button primary" href="mailto:aios.gruop@gmail.com">Open email draft <svg><use href="#diagonal" /></svg></a>
+          <p>Prefer webmail? Copy your message and email <strong>aios.gruop@gmail.com</strong>.</p>
+          <textarea aria-label="Your email draft" rows="4" readonly></textarea>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
