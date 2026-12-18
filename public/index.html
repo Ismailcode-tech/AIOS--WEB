@@ -4,19 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070606" />
-    <title>AIOS — CPU and memory for Linux servers</title>
+    <title data-fr="AIOS — CPU et mémoire pour les serveurs Linux">AIOS — CPU and memory for Linux servers</title>
     <meta
       name="description"
       content="Explore how AIOS shares CPU time and memory on Linux servers. See two lab tests and discuss a pilot."
+      data-fr-content="Découvrez comment AIOS répartit le temps processeur et la mémoire sur les serveurs Linux. Consultez les essais en laboratoire et échangeons sur un pilote."
     />
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/display.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="style.css?v=14" />
+    <link rel="stylesheet" href="style.css?v=15" />
+    <script src="language.js?v=1" defer></script>
     <script src="field.js?v=9" defer></script>
     <script src="machine.js?v=6" defer></script>
-    <script src="studies.js?v=9" defer></script>
-    <script src="site.js?v=12" defer></script>
+    <script src="studies.js?v=10" defer></script>
+    <script src="site.js?v=13" defer></script>
   </head>
   <body>
     <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,18 +34,24 @@
       </defs>
     </svg>
     <header>
-      <a class="brand" href="#top" aria-label="AIOS home"><img src="mark.svg" alt="" /></a>
-      <nav id="nav" aria-label="Main">
-        <a href="#platform">Platform</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#safety">Safety</a>
+      <a class="brand" href="#top" aria-label="AIOS home" data-fr-label="Accueil AIOS"><img src="mark.svg" alt="" /></a>
+      <nav id="nav" aria-label="Main" data-fr-label="Navigation principale">
+        <a href="#platform" data-fr="Plateforme">Platform</a>
+        <a href="#benchmarks" data-fr="Résultats">Benchmarks</a>
+        <a href="#safety" data-fr="Sécurité">Safety</a>
         <a href="#architecture">Architecture</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <button class="contact" data-contact>
-        Discuss a pilot <svg><use href="#diagonal" /></svg>
-      </button>
-      <button class="menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">
+      <div class="header-tools">
+        <button class="contact" data-contact>
+          <span data-fr="Parlons du pilote">Discuss a pilot</span> <svg aria-hidden="true"><use href="#diagonal" /></svg>
+        </button>
+        <div class="language-switch" role="group" aria-label="Language" data-fr-label="Langue" hidden>
+          <button type="button" lang="en" aria-label="English" aria-pressed="true" data-lang="en">EN</button>
+          <button type="button" lang="fr" aria-label="Français" aria-pressed="false" data-lang="fr">FR</button>
+        </div>
+      </div>
+      <button class="menu" aria-label="Open navigation" data-fr-label="Ouvrir le menu" aria-controls="nav" aria-expanded="false">
         <span></span><span></span>
       </button>
     </header>
@@ -111,20 +119,20 @@
           </h1>
         </div>
         <div class="hero-caption">
-          <p>More performance from every server.</p>
-          <p class="buyer">
+          <p data-fr="Plus de performance pour chaque serveur.">More performance from every server.</p>
+          <p class="buyer" data-fr="Gestion adaptative des ressources pour les infrastructures Linux.">
             Adaptive resource control for Linux infrastructure.
           </p>
           <div class="hero-actions">
             <button type="button" class="button pilot" data-contact>
-              Discuss a pilot <svg aria-hidden="true"><use href="#diagonal" /></svg>
+              <span data-fr="Parlons du pilote">Discuss a pilot</span> <svg aria-hidden="true"><use href="#diagonal" /></svg>
             </button>
             <a href="#benchmarks"
-              >View benchmarks <svg aria-hidden="true"><use href="#arrow" /></svg
+              ><span data-fr="Voir les résultats">View benchmarks</span> <svg aria-hidden="true"><use href="#arrow" /></svg
             ></a>
           </div>
         </div>
-        <a class="explore" href="#platform" aria-label="Explore AIOS">
+        <a class="explore" href="#platform" aria-label="Explore AIOS" data-fr-label="Découvrir AIOS">
           <svg viewBox="0 0 24 32"><path d="M12 1v28m-10-10 10 10 10-10" /></svg>
         </a>
       </section>
@@ -132,24 +140,24 @@
         <div class="chapter platform">
           <div class="pitch">
             <h2>
-              <span class="line">Every resource.</span>
-              <span class="line thrust">One <em>intelligence.</em></span>
+              <span class="line" data-fr="Vos ressources.">Every resource.</span>
+              <span class="line thrust"><span data-fr="Une ">One </span><em data-fr="intelligence.">intelligence.</em></span>
             </h2>
             <p>
-              We’ve tested <strong>CPU and memory</strong> in the lab. Explore what’s next for the other four resources.
+              <span data-fr="Nous avons testé la gestion du ">We’ve tested </span><strong data-fr="CPU et de la mémoire">CPU and memory</strong><span data-fr=" en laboratoire. Découvrez la suite pour les quatre autres ressources."> in the lab. Explore what’s next for the other four resources.</span>
             </p>
           </div>
-          <div class="wheel" role="group" aria-label="Server resources">
-            <button>CPU</button><button>Memory</button><button>Storage</button><button>Network</button
-            ><button>Power</button><button>GPU</button>
+          <div class="wheel" role="group" aria-label="Server resources" data-fr-label="Ressources du serveur">
+            <button>CPU</button><button data-fr="Mémoire">Memory</button><button data-fr="Stockage">Storage</button><button data-fr="Réseau">Network</button
+            ><button data-fr="Énergie">Power</button><button>GPU</button>
           </div>
           <div class="specimen">
-            <div class="grab" role="img" aria-label="CPU time">
+            <div class="grab" role="img" aria-label="CPU time" data-fr-label="Temps processeur">
               <div class="study"><img alt="" draggable="false" /><canvas></canvas></div>
               <div class="study-key"><span class="key-a"></span><span class="key-b"></span></div>
             </div>
             <div class="caption">
-              <button class="back round" aria-label="Previous resource">
+              <button class="back round" aria-label="Previous resource" data-fr-label="Ressource précédente">
                 <svg class="left"><use href="#arrow" /></svg>
               </button>
               <div aria-live="polite">
@@ -157,7 +165,7 @@
                 <h3></h3>
                 <p></p>
               </div>
-              <button class="forward round" aria-label="Next resource">
+              <button class="forward round" aria-label="Next resource" data-fr-label="Ressource suivante">
                 <svg><use href="#arrow" /></svg>
               </button>
             </div>
@@ -167,50 +175,50 @@
       <section id="benchmarks" aria-labelledby="measured">
         <div class="chapter evidence">
           <h2 id="measured">
-            <span class="line">Measured on</span> <span class="line thrust">real <em>workloads.</em></span>
+            <span class="line" data-fr="Mesuré en">Measured on</span> <span class="line thrust"><span data-fr="conditions ">real </span><em data-fr="réelles.">workloads.</em></span>
           </h2>
-          <p class="context">
+          <p class="context" data-fr="Deux essais distincts sur un serveur Linux en laboratoire. Nous avons mesuré la latence p99 avant et après chaque ajustement.">
             Two separate lab tests on one Linux server. We measured p99 latency before and after each change.
           </p>
           <div class="tests">
             <article>
-              <h3>LLM inference</h3>
-              <p>When applications competed for CPU time</p>
-              <div class="result"><strong>≈45%</strong> lower p99 latency</div>
+              <h3 data-fr="Inférence LLM">LLM inference</h3>
+              <p data-fr="Lorsque les applications se disputaient le temps processeur">When applications competed for CPU time</p>
+              <div class="result"><strong data-fr="≈45 %">≈45%</strong> <span data-fr="de latence p99 en moins">lower p99 latency</span></div>
               <dl>
                 <div>
-                  <dt>Before</dt>
-                  <dd><i aria-hidden="true" style="--extent: 100%"></i>68.814 s</dd>
+                  <dt data-fr="Avant">Before</dt>
+                  <dd><i aria-hidden="true" style="--extent: 100%"></i><span data-fr="68,814 s">68.814 s</span></dd>
                 </div>
                 <div>
-                  <dt>After</dt>
-                  <dd><i aria-hidden="true" style="--extent: 54.9641%"></i>37.823 s</dd>
+                  <dt data-fr="Après">After</dt>
+                  <dd><i aria-hidden="true" style="--extent: 54.9641%"></i><span data-fr="37,823 s">37.823 s</span></dd>
                 </div>
               </dl>
             </article>
             <article>
               <h3>PostgreSQL</h3>
-              <p>When memory was scarce</p>
-              <div class="result"><strong>≈98.5%</strong> lower p99 latency</div>
+              <p data-fr="Lorsque la mémoire était sous pression">When memory was scarce</p>
+              <div class="result"><strong data-fr="≈98,5 %">≈98.5%</strong> <span data-fr="de latence p99 en moins">lower p99 latency</span></div>
               <dl>
                 <div>
-                  <dt>Before</dt>
-                  <dd><i aria-hidden="true" style="--extent: 100%"></i>395.15 ms</dd>
+                  <dt data-fr="Avant">Before</dt>
+                  <dd><i aria-hidden="true" style="--extent: 100%"></i><span data-fr="395,15 ms">395.15 ms</span></dd>
                 </div>
                 <div>
-                  <dt>After</dt>
-                  <dd><i aria-hidden="true" style="--extent: 1.5083%"></i>5.96 ms</dd>
+                  <dt data-fr="Après">After</dt>
+                  <dd><i aria-hidden="true" style="--extent: 1.5083%"></i><span data-fr="5,96 ms">5.96 ms</span></dd>
                 </div>
               </dl>
             </article>
           </div>
           <details class="method">
-            <summary>How we tested</summary>
-            <p>
+            <summary data-fr="Protocole des essais">How we tested</summary>
+            <p data-fr="Dans le premier essai, nous avons donné plus de temps processeur à l’inférence. Dans le second, nous avons augmenté la mémoire de PostgreSQL. Chaque graphique utilise sa propre référence. Le p99 est le délai dans lequel 99 % des requêtes ont reçu une réponse.">
               In one test, we gave inference more CPU time. In the other, we gave PostgreSQL more memory.
               Each chart uses its own starting point. P99 is the response time that 99% of requests met or beat.
             </p>
-            <p>
+            <p data-fr="Nous n’avons pas comparé les ajustements continus à un réglage permanent. Les résultats dépendent de la charge. Ces essais ne démontrent ni économies d’énergie ni gain de capacité, et ne mesurent pas l’effet sur les autres applications.">
               We didn’t test whether ongoing adjustments beat a permanent change. Results depend on the
               workload. These tests don’t show energy savings, extra capacity or how other applications fared.
             </p>
@@ -220,33 +228,32 @@
       <section id="safety">
         <div class="chapter experiment">
           <div class="explain">
-            <p class="sim-note">Simulated workload · Illustrative data</p>
+            <p class="sim-note" data-fr="Charge simulée · Données illustratives">Simulated workload · Illustrative data</p>
             <h2>
-              <span class="line">Push it past</span> <span class="line thrust">the <em>limit.</em></span>
+              <span class="line" data-fr="Dépassez">Push it past</span> <span class="line thrust"><span data-fr="la ">the </span><em data-fr="limite.">limit.</em></span>
             </h2>
             <p>
-              Raise the batch job’s CPU share. If the API’s p99 latency exceeds
-              <strong>50 milliseconds</strong>, the example restores the previous share.
+              <span data-fr="Augmentez la part de CPU du traitement par lots. Si la latence p99 de l’API dépasse ">Raise the batch job’s CPU share. If the API’s p99 latency exceeds </span><strong data-fr="50 millisecondes">50 milliseconds</strong><span data-fr=", la simulation rétablit la part précédente.">, the example restores the previous share.</span>
             </p>
           </div>
           <div class="instrument">
-            <div class="measure-label" id="api-metric">API p99 latency</div>
+            <div class="measure-label" id="api-metric" data-fr="Latence p99 de l’API">API p99 latency</div>
             <div class="value">
-              <output id="latency" aria-label="API p99 latency in milliseconds" aria-live="off">32</output
+              <output id="latency" aria-label="API p99 latency in milliseconds" data-fr-label="Latence p99 de l’API en millisecondes" aria-live="off">32</output
               ><small>ms</small>
             </div>
             <div class="status" aria-live="polite"></div>
           </div>
           <div class="plot">
-            <span id="threshold">50 ms threshold</span
+            <span id="threshold" data-fr="Seuil de 50 ms">50 ms threshold</span
             ><svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
           <div class="tuner">
-            <label for="load">Batch CPU share <output id="percent">20%</output></label>
+            <label for="load"><span data-fr="Part de CPU des tâches par lots">Batch CPU share</span> <output id="percent">20%</output></label>
             <input type="range" min="15" max="50" step="1" value="20" id="load" aria-describedby="threshold" />
-            <div class="ends"><span>15%</span><span>50%</span></div>
+            <div class="ends"><span data-fr="15 %">15%</span><span data-fr="50 %">50%</span></div>
             <button id="simulate">
-              Play example <svg><use href="#play" /></svg>
+              <span data-fr="Lancer la simulation">Play example</span> <svg aria-hidden="true"><use href="#play" /></svg>
             </button>
           </div>
         </div>
@@ -255,31 +262,68 @@
         <div class="chapter machine">
           <div class="manual">
             <h2>
-              <span class="line">Inside <em>AIOS.</em></span>
+              <span class="line"><span data-fr="Au cœur d’">Inside </span><em>AIOS.</em></span>
             </h2>
-            <p>Select a layer to see how AIOS works.</p>
-            <div class="parts" role="group" aria-label="Architecture layers">
-              <button>
-                <span>Fleet</span
-                ><span
+            <p data-fr="Sélectionnez une couche pour découvrir le fonctionnement d’AIOS.">Select a layer to see how AIOS works.</p>
+            <div class="parts" role="group" aria-label="Architecture layers" data-fr-label="Couches de l’architecture">
+              <button type="button" aria-pressed="false" aria-controls="layer-fleet">
+                <span data-fr="Parc de serveurs">Fleet</span
+                ><span data-fr="Prévu. Comparez les essais et examinez les changements sur plusieurs serveurs."
                   >Planned. Compare tests and review changes across servers.</span
                 >
               </button>
-              <button>
-                <span>Server agent</span
-                ><span
+              <button type="button" aria-pressed="true" aria-controls="layer-agent">
+                <span data-fr="Agent serveur">Server agent</span
+                ><span data-fr="En cas de pression sur les ressources, l’agent propose des ajustements de CPU et de mémoire. Les contrôles de sécurité peuvent les bloquer."
                   >The agent proposes CPU and memory adjustments when resources run short. Safety checks can block them.</span
                 >
               </button>
-              <button>
-                <span>Linux &amp; hardware</span
-                ><span
+              <button type="button" aria-pressed="false" aria-controls="layer-linux">
+                <span data-fr="Linux et matériel">Linux &amp; hardware</span
+                ><span data-fr="Testé en laboratoire. Nous avons ajusté le CPU et la mémoire. Linux a gardé le contrôle du serveur."
                   >Lab tested. We adjusted CPU and memory. Linux stayed in control of the server.</span
                 >
               </button>
             </div>
           </div>
-          <div class="engine"><svg id="assembly" viewBox="0 0 760 730" aria-hidden="true"></svg></div>
+          <div class="engine">
+            <div class="layer-map" role="group" aria-label="AIOS architecture diagram" data-fr-label="Schéma de l’architecture AIOS">
+              <section class="layer-card fleet-layer" id="layer-fleet" aria-labelledby="fleet-title">
+                <div class="layer-head">
+                  <h3 id="fleet-title" data-fr="Vue du parc">Fleet overview</h3>
+                  <span class="layer-stage" data-fr="Prévu">Planned</span>
+                </div>
+                <div class="fleet-topology">
+                  <div class="fleet-view"><i class="diagram-icon dashboard-icon" aria-hidden="true"></i><span data-fr="Comparer les serveurs">Compare servers</span></div>
+                  <div class="fleet-bus" aria-hidden="true"></div>
+                  <div class="fleet-nodes">
+                    <div><i class="diagram-icon server-icon" aria-hidden="true"></i><span data-fr="Serveur A">Server A</span></div>
+                    <div><i class="diagram-icon server-icon" aria-hidden="true"></i><span data-fr="Serveur B">Server B</span></div>
+                    <div><i class="diagram-icon server-icon" aria-hidden="true"></i><span data-fr="Serveur C">Server C</span></div>
+                  </div>
+                </div>
+              </section>
+              <section class="layer-card agent-layer is-active" id="layer-agent" aria-labelledby="agent-title">
+                <div class="layer-head">
+                  <h3 id="agent-title" data-fr="Agent AIOS">AIOS agent</h3>
+                </div>
+                <ol class="decision-flow">
+                  <li><i class="diagram-icon signal-icon" aria-hidden="true"></i><span data-fr="Observer">Observe</span></li>
+                  <li><i class="diagram-icon proposal-icon" aria-hidden="true"></i><span data-fr="Recommander">Recommend</span></li>
+                  <li><i class="diagram-icon gate-icon" aria-hidden="true"></i><span data-fr="Vérifier">Safety check</span></li>
+                </ol>
+              </section>
+              <section class="layer-card linux-layer" id="layer-linux" aria-labelledby="linux-title">
+                <div class="layer-head">
+                  <h3 id="linux-title" data-fr="Noyau Linux">Linux kernel</h3>
+                </div>
+                <div class="kernel-controls">
+                  <div><i class="diagram-icon cpu-icon" aria-hidden="true"></i><span data-fr="Temps processeur">CPU time</span></div>
+                  <div><i class="diagram-icon ram-icon" aria-hidden="true"></i><span data-fr="Mémoire">Memory</span></div>
+                </div>
+              </section>
+            </div>
+          </div>
         </div>
       </section>
       <section id="faq">
@@ -289,101 +333,104 @@
             <h2><span class="line">FAQ</span></h2>
             <div class="questions">
               <details name="faq">
-                <summary>Is AIOS ready for production?</summary>
-                <p>Yes. AIOS’s CPU and memory controls are ready for production on Linux. We start with a pilot on your infrastructure to check compatibility and measure performance on your workloads before a wider rollout.</p>
+                <summary data-fr="AIOS est-il prêt pour la production ?">Is AIOS ready for production?</summary>
+                <p data-fr="Oui. Les fonctions de gestion du CPU et de la mémoire d’AIOS sont prêtes pour la production sous Linux. Nous commençons par un pilote sur votre infrastructure pour vérifier la compatibilité et mesurer les performances de vos applications avant un déploiement plus large.">Yes. AIOS’s CPU and memory controls are ready for production on Linux. We start with a pilot on your infrastructure to check compatibility and measure performance on your workloads before a wider rollout.</p>
               </details>
               <details name="faq">
-                <summary>What has been tested so far?</summary>
-                <p>We tested CPU and memory. Storage, networking, GPU and fleet controls are planned. We’re researching power management.</p>
+                <summary data-fr="Qu’avez-vous testé jusqu’à présent ?">What has been tested so far?</summary>
+                <p data-fr="Nous avons testé le CPU et la mémoire. La gestion du stockage, du réseau, des GPU et des parcs de serveurs est prévue. La gestion énergétique fait l’objet de recherches.">We tested CPU and memory. Storage, networking, GPU and fleet controls are planned. We’re researching power management.</p>
               </details>
               <details name="faq">
-                <summary>How does AIOS fit with Kubernetes?</summary>
-                <p>Kubernetes decides where applications run. AIOS focuses on how they share one server. Integration is planned.</p>
+                <summary data-fr="Comment AIOS s’intègre-t-il à Kubernetes ?">How does AIOS fit with Kubernetes?</summary>
+                <p data-fr="Kubernetes décide où les applications s’exécutent. AIOS se concentre sur le partage des ressources d’un même serveur. Une intégration est prévue.">Kubernetes decides where applications run. AIOS focuses on how they share one server. Integration is planned.</p>
               </details>
               <details name="faq">
-                <summary>Can I evaluate AIOS on standalone Linux?</summary>
-                <p>Yes, on a test server. We’d check compatibility and how your applications are isolated first.</p>
+                <summary data-fr="Puis-je évaluer AIOS sur un serveur Linux autonome ?">Can I evaluate AIOS on standalone Linux?</summary>
+                <p data-fr="Oui, sur un serveur de test. Nous vérifions d’abord sa compatibilité et la manière dont vos applications sont isolées.">Yes, on a test server. We’d check compatibility and how your applications are isolated first.</p>
               </details>
               <details name="faq">
-                <summary>Can we start in observation-only mode?</summary>
-                <p>Yes. A pilot would start by measuring performance and reviewing suggestions without changing the server.</p>
+                <summary data-fr="Peut-on commencer en mode observation ?">Can we start in observation-only mode?</summary>
+                <p data-fr="Oui. Le pilote commence par mesurer les performances et examiner les recommandations, sans modifier le serveur.">Yes. A pilot would start by measuring performance and reviewing suggestions without changing the server.</p>
               </details>
               <details name="faq">
-                <summary>What privileges does it need?</summary>
-                <p>Observation needs read access to performance data. Changes need separate permission.</p>
+                <summary data-fr="De quelles autorisations AIOS a-t-il besoin ?">What privileges does it need?</summary>
+                <p data-fr="L’observation nécessite un accès en lecture aux données de performance. Toute modification requiert une autorisation distincte.">Observation needs read access to performance data. Changes need separate permission.</p>
               </details>
               <details name="faq">
-                <summary>What if the agent stops?</summary>
-                <p>Linux keeps running. Earlier changes may stay in place, so test how to undo them before you start.</p>
+                <summary data-fr="Que se passe-t-il si l’agent s’arrête ?">What if the agent stops?</summary>
+                <p data-fr="Linux continue de fonctionner. Les réglages appliqués peuvent rester en place. Testez la procédure de retour arrière avant de commencer.">Linux keeps running. Earlier changes may stay in place, so test how to undo them before you start.</p>
               </details>
               <details name="faq">
-                <summary>Does data leave the host?</summary>
-                <p>AIOS reads performance data locally. Before a pilot, we’d agree on what to collect, share and keep.</p>
+                <summary data-fr="Les données quittent-elles le serveur ?">Does data leave the host?</summary>
+                <p data-fr="AIOS lit les données de performance localement. Avant le pilote, nous définissons ensemble les données à collecter, à partager et à conserver.">AIOS reads performance data locally. Before a pilot, we’d agree on what to collect, share and keep.</p>
               </details>
               <details name="faq">
-                <summary>How would a pilot work?</summary>
-                <p>Pick a workload and a response time target. Measure performance first, then plan a small test and how to reverse it.</p>
+                <summary data-fr="Comment se déroule un pilote ?">How would a pilot work?</summary>
+                <p data-fr="Choisissez une application et un objectif de temps de réponse. Mesurez d’abord les performances, puis définissez un test limité et la procédure de retour arrière.">Pick a workload and a response time target. Measure performance first, then plan a small test and how to reverse it.</p>
               </details>
             </div>
           </div>
           <footer id="pilot">
             <div>
-              <h2>Let’s evaluate your infrastructure.</h2>
-              <p>Which application slows down, and how fast should it respond?</p>
+              <h2 data-fr="Évaluons votre infrastructure.">Let’s evaluate your infrastructure.</h2>
+              <p data-fr="Quelle application ralentit et quel temps de réponse visez-vous ?">Which application slows down, and how fast should it respond?</p>
               <a class="inbox" href="mailto:aios.gruop@gmail.com">aios.gruop@gmail.com</a>
             </div>
             <button type="button" class="button pilot" data-contact>
-              Discuss a pilot <svg aria-hidden="true"><use href="#diagonal" /></svg>
+              <span data-fr="Parlons du pilote">Discuss a pilot</span> <svg aria-hidden="true"><use href="#diagonal" /></svg>
             </button>
           </footer>
           <a class="return" href="#top"
-            >Back to top <svg><use href="#arrow" /></svg
+            ><span data-fr="Retour en haut">Back to top</span> <svg aria-hidden="true"><use href="#arrow" /></svg
           ></a>
         </div>
       </section>
     </main>
-    <button class="motion" aria-label="Pause animation">
+    <button class="motion" aria-label="Pause animation" aria-labelledby="motion-label">
+      <span class="sr" id="motion-label">Pause animation</span>
       <svg><use href="#pause" /></svg>
     </button>
     <dialog aria-labelledby="contact-title">
-      <button class="round close" aria-label="Close">
+      <button class="round close" aria-label="Close" data-fr-label="Fermer">
         <svg><use href="#close" /></svg>
       </button>
-      <h2 id="contact-title">Discuss a pilot<span>.</span></h2>
+      <h2 id="contact-title"><span data-fr="Parlons du pilote">Discuss a pilot</span><span>.</span></h2>
       <form>
         <label
-          >Work email<input
+          ><span data-fr="E-mail professionnel">Work email</span><input
             name="email"
             autocomplete="email"
             type="email"
             required
             maxlength="254"
             placeholder="you@company.com"
+            data-fr-placeholder="vous@entreprise.fr"
         /></label>
         <label
-          >Message<textarea
+          ><span data-fr="Message">Message</span><textarea
             name="message"
             rows="4"
             required
             maxlength="3000"
             placeholder="What would you test? How fast should it respond?"
+            data-fr-placeholder="Quelle application souhaitez-vous tester ? Quel temps de réponse visez-vous ?"
           ></textarea>
         </label>
-        <p class="privacy">
+        <p class="privacy" data-fr="Nous utilisons votre adresse et votre message pour échanger au sujet du pilote. Évitez d’inclure des données sensibles.">
           We use your email and message to discuss a pilot. Please omit sensitive data.
         </p>
-        <p class="delivery-note" id="mail-mode">Open the draft and press Send in your email app.</p>
+        <p class="delivery-note" id="mail-mode" data-fr="Ouvrez le brouillon et envoyez-le depuis votre messagerie.">Open the draft and press Send in your email app.</p>
         <button class="button primary" type="submit" aria-describedby="mail-mode">
-          <span>Prepare email</span> <svg><use href="#arrow" /></svg>
+          <span data-fr="Préparer l’e-mail">Prepare email</span> <svg><use href="#arrow" /></svg>
         </button>
         <p class="error" role="alert"></p>
       </form>
       <div class="thanks" hidden>
         <p role="status" tabindex="-1"></p>
         <div class="draft" hidden>
-          <a class="button primary" href="mailto:aios.gruop@gmail.com">Open email draft <svg><use href="#diagonal" /></svg></a>
-          <p>Prefer webmail? Copy your message and email <strong>aios.gruop@gmail.com</strong>.</p>
-          <textarea aria-label="Your email draft" rows="4" readonly></textarea>
+          <a class="button primary" href="mailto:aios.gruop@gmail.com"><span data-fr="Ouvrir le brouillon">Open email draft</span> <svg aria-hidden="true"><use href="#diagonal" /></svg></a>
+          <p><span data-fr="Vous utilisez un webmail ? Copiez votre message et envoyez-le à ">Prefer webmail? Copy your message and email </span><strong>aios.gruop@gmail.com</strong>.</p>
+          <textarea aria-label="Your email draft" data-fr-label="Votre brouillon d’e-mail" rows="4" readonly></textarea>
         </div>
       </div>
     </dialog>

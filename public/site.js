@@ -1,11 +1,12 @@
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => Array.from(document.querySelectorAll(selector))
+const { write: localize, value: langValue } = window.aiosLanguage
 
 // Small-screen navigation
 const menu = $('.menu')
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', open)
-  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation')
+  localize(menu, open ? 'Close navigation' : 'Open navigation', open ? 'Fermer le menu' : 'Ouvrir le menu', 'aria-label')
   $('#nav').classList.toggle('show', open)
 }
 menu.onclick = () => {
@@ -167,7 +168,6 @@ function paint() {
     panel.style.transform =
       'translateY(' + (enter * 42 + exit * 68) + 'px) scale(' + (1 - 0.055 * enter - 0.04 * exit) + ')'
     if (s.id === 'architecture') {
-      $('#assembly').style.setProperty('--unfold', enter)
       s.style.setProperty('--corners', enter * 80 + 'px')
     }
   })
@@ -178,6 +178,7 @@ function schedule() {
 addEventListener('resize', measure)
 addEventListener('scroll', schedule, { passive: true })
 new ResizeObserver(measure).observe($('main'))
+document.addEventListener('aios-language-change', measure)
 function jump(target, link = true) {
   const token = ++navId
   if (link && location.hash !== target) history.pushState(null, '', target)
@@ -238,20 +239,49 @@ window.addEventListener('popstate', () => {
 history.scrollRestoration = 'manual'
 
 const resources = [
-  ['CPU', 'Give busy applications more processing time.', 'Lab tested'],
-  ['Memory', 'Make room for a database under pressure.', 'Lab tested'],
-  ['Storage', 'Slow backups when they delay database reads.', 'Planned'],
-  ['Network', 'Keep requests moving during large transfers.', 'Planned'],
-  ['Power', 'Study how power use affects speed and response times.', 'Research'],
-  ['GPU', 'Fit background work around incoming requests.', 'Planned'],
+  {
+    name: ['CPU', 'CPU'],
+    copy: ['Give busy applications more processing time.', 'Accordez plus de temps processeur aux applications sollicitées.'],
+    stage: 'lab',
+  },
+  {
+    name: ['Memory', 'Mémoire'],
+    copy: ['Make room for a database under pressure.', 'Libérez de la mémoire pour une base de données sous pression.'],
+    stage: 'lab',
+  },
+  {
+    name: ['Storage', 'Stockage'],
+    copy: ['Slow backups when they delay database reads.', 'Ralentissez les sauvegardes si elles retardent les lectures de la base de données.'],
+    stage: 'planned',
+  },
+  {
+    name: ['Network', 'Réseau'],
+    copy: ['Keep requests moving during large transfers.', 'Maintenez la fluidité des requêtes pendant les transferts volumineux.'],
+    stage: 'planned',
+  },
+  {
+    name: ['Power', 'Énergie'],
+    copy: ['Study how power use affects speed and response times.', 'Étudiez l’effet de la consommation électrique sur les temps de réponse.'],
+    stage: 'research',
+  },
+  {
+    name: ['GPU', 'GPU'],
+    copy: ['Fit background work around incoming requests.', 'Répartissez les tâches de fond autour des requêtes entrantes.'],
+    stage: 'planned',
+  },
 ]
+const resourceStages = {
+  lab: ['Lab tested', 'Testé en laboratoire'],
+  planned: ['Planned', 'Prévu'],
+  research: ['Research', 'En recherche'],
+}
 let current = 0
 function choose(n) {
   current = (n + 6) % 6
-  const [title, copy, stage] = resources[current]
-  $('.maturity').textContent = stage
-  $('.caption h3').textContent = title
-  $('.caption p').textContent = copy
+  const { name, copy, stage } = resources[current]
+  localize($('.maturity'), ...resourceStages[stage])
+  localize($('.caption h3'), ...name)
+  localize($('.caption p'), ...copy)
   if (!reduce.matches)
     $('.caption div').animate(
       [
@@ -288,207 +318,30 @@ grab.onpointerup = (e) => {
 }
 grab.onpointercancel = () => (startX = null)
 choose(0)
-// Orthographic technical drawing. Coordinates are in millimetres on the board.
-function drawAssembly() {
-  const svg = $('#assembly')
-  const P = (x, y, z) => [332 + (x - y) * 0.953, (x + y) * 0.42 - z - 125]
-  const poly = (pts, fill = '#0b1a27', width = 1) =>
-    '<polygon points="' +
-    pts.map((v) => P(...v).join(',')).join(' ') +
-    '" stroke-width="' +
-    width +
-    '" fill="' +
-    fill +
-    '"/>'
-  const line = (pts, weight = 1) =>
-    '<polyline points="' +
-    pts.map((v) => P(...v).join(',')).join(' ') +
-    '" stroke-width="' +
-    weight +
-    '" fill="none"/>'
-  const box = (x, y, w, d, z, h, top, solid = false) => {
-    const a = [x, y, z + h],
-      b = [x + w, y, z + h],
-      c = [x + w, y + d, z + h],
-      e = [x, y + d, z + h]
-    return (
-      poly([e, c, [x + w, y + d, z], [x, y + d, z]], solid ? 'currentColor' : '#122639') +
-      poly([c, b, [x + w, y, z], [x + w, y + d, z]], solid ? 'currentColor' : '#192e3d') +
-      poly([a, b, c, e], top)
-    )
+// Keep the text controls and the architecture diagram in sync.
+const layerButtons = all('.parts button')
+for (const button of layerButtons) {
+  button.onclick = () => {
+    for (const layer of layerButtons) {
+      const selected = layer === button
+      layer.setAttribute('aria-pressed', selected)
+      document.getElementById(layer.getAttribute('aria-controls')).classList.toggle('is-active', selected)
+    }
   }
-  const count = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
-  const circle = (x, y, z, r) =>
-    '<ellipse cx="' +
-    P(x, y, z)[0] +
-    '" cy="' +
-    P(x, y, z)[1] +
-    '" rx="' +
-    r * 1.34 +
-    '" ry="' +
-    r * 0.59 +
-    '"/>'
-  const chip = (x, y, w, d, z, h) => {
-    const n = Math.floor(w / 5)
-    return (
-      box(x, y, w, d, z, h, undefined, true) +
-      count(n, (i) =>
-        line(
-          [
-            [x + i * 5 + 2, y + d + 3, z],
-            [x + i * 5 + 2, y + d, z + h],
-          ],
-          0.9,
-        ),
-      ) +
-      box(x + 3, y + 3, w - 6, d - 6, z + h, 0.5)
-    )
-  }
-  const fan = (x, y, z) =>
-    box(x - 42, y - 42, 84, 84, z, 8) +
-    circle(x, y, z + 8, 39) +
-    circle(x, y, z + 8, 35) +
-    count(15, (i) => {
-      const a = (i * Math.PI * 2) / 15
-      const v = (r, t) => [x + r * Math.cos(a + t), y + r * Math.sin(a + t), z + 8]
-      return poly([v(10, 0), v(24, 0.25), v(34, 0.19), v(34, 0.49), v(20, 0.48), v(10, 0.3)], 'currentColor')
-    }) +
-    circle(x, y, z + 8, 11) +
-    circle(x, y, z + 8, 6)
-  const holes = (x, y, z) =>
-    count(22, (i) =>
-      line(
-        [
-          [x + i * 4, y, z],
-          [x + i * 4, y, z + 7],
-        ],
-        2,
-      ),
-    )
-  const base =
-    box(0, 0, 368, 266, -9, 9) + count(4, (i) => circle(i % 2 === 1 ? 360 : 8, i < 2 ? 8 : 258, 0, 3))
-  const board =
-    base +
-    count(12, (i) =>
-      line(
-        [
-          [7, 140 + i * 5, 0],
-          [80, 140 + i * 5, 0],
-          [170, 50 + i * 5, 0],
-          [355, 50 + i * 5, 0],
-        ],
-        0.85,
-      ),
-    ) +
-    count(12, (i) =>
-      line(
-        [
-          [118 + i * 3, 250, 0],
-          [118 + i * 3, 200, 0],
-          [226 + i * 3, 92, 0],
-          [226 + i * 3, 10, 0],
-        ],
-        0.8,
-      ),
-    )
-  const heatsink = (x, y, w, d, z, h) =>
-    box(x, y, w, d, z, 3) + count(Math.floor(w / 6), (i) => box(x + i * 6, y, 2.3, d, z + 3, h))
-  const parts = [
-    base +
-      box(0, 0, 368, 266, -25, 15) +
-      count(3, (i) => holes(14 + 120 * i, 266, -21)) +
-      count(
-        3,
-        (i) =>
-          box(13 + i * 119, 13, 104, 240, 0, 11) +
-          box(17 + i * 119, 17, 96, 232, 11, 2) +
-          fan(65 + i * 119, 76, 13) +
-          heatsink(25 + i * 119, 143, 81, 76, 13, 11) +
-          count(5, (j) => box(26 + i * 119 + 16 * j, 232, 10, 9, 13, 4, 'currentColor')),
-      ),
-    board +
-      count(8, (i) => box(18 + i * 9, 25, 4, 144, 0, 16, undefined, true)) +
-      count(3, (i) => chip(14 + 29 * i, 196, 22, 37, 0, 5)) +
-      count(4, (i) => chip(110 + i * 37, 18, 29, 19, 0, 6)) +
-      box(118, 64, 136, 130, 0, 6) +
-      box(128, 74, 116, 110, 6, 8, 'currentColor') +
-      box(136, 81, 100, 96, 14, 7) +
-      count(10, (i) =>
-        line(
-          [
-            [143, 89 + 8 * i, 21],
-            [228, 89 + 8 * i, 21],
-          ],
-          0.6,
-        ),
-      ) +
-      count(3, (i) => chip(121 + 48 * i, 218, 37, 25, 0, 5)) +
-      count(7, (i) => box(287 + i * 9, 30, 4, 139, 0, 16, undefined, true)) +
-      heatsink(289, 190, 58, 50, 0, 18),
-    box(0, 0, 368, 266, -26, 26) +
-      box(0, 0, 368, 266, 0, 5) +
-      count(3, (i) => holes(7 + 118 * i, 266, -21)) +
-      count(3, (i) => box(8 + 121 * i, 197, 108, 59, 5, 10) + holes(17 + 121 * i, 256, 7)) +
-      count(4, (i) => fan(49 + i * 90, 142, 5)) +
-      count(5, (i) => heatsink(12 + 71 * i, 12, 61, 68, 5, 12)),
-  ]
-  const origins = [175, 366, 547]
-  svg.innerHTML =
-    '<g fill="none" opacity=".45" stroke-dasharray="4 6">' +
-    [
-      [0, 0],
-      [0, 266],
-      [368, 0],
-      [368, 266],
-    ]
-      .map(([x, y]) =>
-        line([
-          [x, y, -100],
-          [x, y, -599],
-        ]),
-      )
-      .join('') +
-    '</g>' +
-    parts
-      .map(
-        (p, i) =>
-          '<g class="piece" data-id="' +
-          i +
-          '"><g transform="translate(0 ' +
-          origins[i] +
-          ')">' +
-          p +
-          '</g></g>',
-      )
-      .reverse()
-      .join('')
-  const layers = all('.piece'),
-    labels = all('.parts button')
-  const activate = (n) => {
-    labels.forEach((b, i) => b.setAttribute('aria-pressed', i === n))
-    layers.forEach((layer) => {
-      const i = Number(layer.dataset.id)
-      layer.classList.toggle('active', i === n)
-      layer.style.transform = 'translateY(' + (i < n ? -24 : i > n ? 32 : -8) + 'px)'
-    })
-  }
-  labels.forEach((b, i) => (b.onclick = () => activate(i)))
-  layers.forEach((layer) => (layer.onclick = () => activate(Number(layer.dataset.id))))
-  activate(1)
-  const panel = $('.engine')
-  panel.onpointermove = (e) => {
-    if (reduce.matches || e.pointerType !== 'mouse') return
-    const rect = panel.getBoundingClientRect()
-    svg.style.transform =
-      'perspective(1350px) rotateX(' +
-      (0.5 - (e.clientY - rect.y) / rect.height) * 12 +
-      'deg) rotateY(' +
-      ((e.clientX - rect.x) / rect.width - 0.5) * 13 +
-      'deg)'
-  }
-  panel.onpointerleave = () => (svg.style.transform = '')
 }
-drawAssembly()
+
+const motionLabel = $('.motion')
+function syncMotionLabel() {
+  const playing = motionLabel.getAttribute('aria-label') === 'Pause animation'
+  localize(
+    $('#motion-label'),
+    playing ? 'Pause animation' : 'Play animation',
+    playing ? 'Mettre l’animation en pause' : 'Lancer l’animation',
+  )
+}
+syncMotionLabel()
+new MutationObserver(syncMotionLabel).observe(motionLabel, { attributeFilter: ['aria-label'] })
+
 // This local simulation has no connection to a real machine.
 const slider = $('#load'),
   chart = $('.plot svg'),
@@ -501,8 +354,8 @@ let share = 20,
   token = 0,
   trace = []
 const latency = (n) => Math.round(29 + (n - 15) * 0.56 + Math.max(0, n - 28) ** 1.52 * 0.31)
-function status(msg) {
-  $('.status').textContent = msg
+function status(en, fr) {
+  localize($('.status'), en, fr)
 }
 function plot() {
   const samples = trace.slice()
@@ -540,20 +393,26 @@ function plot() {
 function setLoad(n) {
   share = n
   slider.value = n
-  slider.setAttribute('aria-valuetext', n + '% batch CPU share, API p99 ' + latency(n) + ' milliseconds')
+  localize(
+    slider,
+    n + '% batch CPU share, API p99 ' + latency(n) + ' milliseconds',
+    n + ' % de CPU pour le traitement par lots, latence p99 de l’API de ' + latency(n) + ' millisecondes',
+    'aria-valuetext',
+  )
   window.hardware?.warm()
   $('#latency').textContent = latency(n)
-  $('#percent').textContent = n + '%'
+  localize($('#percent'), n + '%', n + ' %')
   slider.style.setProperty('--pct', ((n - 15) / 35) * 100 + '%')
   if (latency(n) > 50) {
-    status('Limit exceeded · Rolling back')
+    status('Limit exceeded · Rolling back', 'Seuil dépassé · Retour au réglage précédent')
     if (!rolling) rollback()
-  } else if (!rolling) status('Within the latency budget')
+  } else if (!rolling) status('Within the latency budget', 'Latence dans la limite prévue')
 }
 function stopAuto() {
   auto = false
   token++
-  run.innerHTML = 'Play example <svg><use href="#play"/></svg>'
+  localize(run.querySelector('span'), 'Play example', 'Lancer la simulation')
+  run.querySelector('use').setAttribute('href', '#play')
 }
 async function rollback() {
   rolling = true
@@ -562,8 +421,8 @@ async function rollback() {
   await sleep(1180)
   if (latency(share) > 50) {
     setLoad(safe)
-    status('Rolled back to ' + safe + '% CPU')
-  } else status('Within the latency budget')
+    status('Rolled back to ' + safe + '% CPU', 'Retour à ' + safe + ' % de CPU')
+  } else status('Within the latency budget', 'Latence dans la limite prévue')
   rolling = false
   run.removeAttribute('aria-disabled')
 }
@@ -592,7 +451,8 @@ run.onclick = async () => {
   if (rolling) return
   safe = 20
   auto = true
-  run.innerHTML = 'Stop example <svg><use href="#pause"/></svg>'
+  localize(run.querySelector('span'), 'Stop example', 'Arrêter la simulation')
+  run.querySelector('use').setAttribute('href', '#pause')
   const id = ++token
   for (let i = 20; i <= 50 && id === token; i++) {
     setLoad(i)
@@ -629,6 +489,9 @@ const inbox = 'aios.gruop@gmail.com'
 let pending = false
 let checkingMail = 0
 let canSend = false
+function submitLabel() {
+  localize(submit.querySelector('span'), canSend ? 'Send message' : 'Prepare email', canSend ? 'Envoyer le message' : 'Préparer l’e-mail')
+}
 async function mailMode() {
   const check = ++checkingMail
   let automatic = null
@@ -640,10 +503,12 @@ async function mailMode() {
   }
   if (check !== checkingMail) return
   canSend = automatic === true
-  $('.delivery-note').textContent = canSend
-    ? 'Your message will go to ' + inbox + '.'
-    : 'Open the draft and press Send in your email app.'
-  submit.querySelector('span').textContent = canSend ? 'Send message' : 'Prepare email'
+  localize(
+    $('.delivery-note'),
+    canSend ? 'Your message will go to ' + inbox + '.' : 'Open the draft and press Send in your email app.',
+    canSend ? 'Votre message sera envoyé à ' + inbox + '.' : 'Ouvrez le brouillon et envoyez-le depuis votre messagerie.',
+  )
+  submitLabel()
   submit.disabled = false
 }
 all('[data-contact]').forEach((button) => {
@@ -653,10 +518,10 @@ all('[data-contact]').forEach((button) => {
       draft.querySelector('textarea').value = ''
       draft.querySelector('a').href = 'mailto:' + inbox
       form.hidden = false
-      $('.error').textContent = ''
+      localize($('.error'), '', '')
       submit.disabled = true
-      $('.delivery-note').textContent = 'Checking email options…'
-      submit.querySelector('span').textContent = 'Please wait…'
+      localize($('.delivery-note'), 'Checking email options…', 'Vérification des options d’envoi…')
+      localize(submit.querySelector('span'), 'Please wait…', 'Patientez…')
       mailMode()
     }
     dialog.showModal()
@@ -670,19 +535,21 @@ form.onsubmit = async (e) => {
   e.preventDefault()
   if (pending || submit.disabled) return
   const error = $('.error')
-  error.textContent = ''
+  localize(error, '', '')
   const email = form.email.value.trim()
   const message = form.message.value.trim()
   if (!message) {
-    error.textContent = 'Enter a message to continue.'
+    localize(error, 'Enter a message to continue.', 'Saisissez un message pour continuer.')
     form.message.focus()
     return
   }
   pending = submit.disabled = true
   form.email.readOnly = form.message.readOnly = true
-  const label = submit.querySelector('span')
-  const action = label.textContent
-  label.textContent = canSend ? 'Sending…' : 'Preparing…'
+  localize(
+    submit.querySelector('span'),
+    canSend ? 'Sending…' : 'Preparing…',
+    canSend ? 'Envoi…' : 'Préparation…',
+  )
   try {
     // Draft mode keeps the visitor's message in the browser until they open their mail app.
     let mail = 'draft'
@@ -696,11 +563,11 @@ form.onsubmit = async (e) => {
           signal: AbortSignal.timeout(15000),
         })
         if (response.status === 400 || response.status === 413) {
-          error.textContent = 'Check your email address and message.'
+          localize(error, 'Check your email address and message.', 'Vérifiez votre adresse e-mail et votre message.')
           return
         }
         if (response.status === 429) {
-          error.textContent = 'Please wait a minute or email ' + inbox + ' directly.'
+          localize(error, 'Please wait a minute or email ' + inbox + ' directly.', 'Patientez une minute ou écrivez directement à ' + inbox + '.')
           return
         }
         const receipt = await response.json()
@@ -712,14 +579,20 @@ form.onsubmit = async (e) => {
     const status = result.querySelector('[role=status]')
     const accepted = mail === 'accepted'
     if (accepted) {
-      status.textContent = 'Our mail service accepted your message for ' + inbox + '.'
+      localize(status, 'Our mail service accepted your message for ' + inbox + '.', 'Notre service de messagerie a accepté votre message pour ' + inbox + '.')
     } else {
-      const notice = mail === 'draft' || mail === 'rejected'
-        ? 'No email has been sent.'
-        : 'We couldn’t confirm whether the email went through.'
-      status.textContent = notice + ' Open the draft and press Send in your email app to send it yourself.'
-      const body = message.replace(/\r?\n/g, '\r\n') + '\r\n\r\nReply to ' + email
-      draft.querySelector('a').href = 'mailto:' + inbox + '?subject=AIOS%20pilot%20inquiry&body=' + encodeURIComponent(body)
+      const unsent = mail === 'draft' || mail === 'rejected'
+      const notices = unsent
+        ? ['No email has been sent.', 'Aucun e-mail n’a été envoyé.']
+        : ['We couldn’t confirm whether the email went through.', 'L’envoi de votre e-mail n’a pas pu être confirmé.']
+      localize(
+        status,
+        notices[0] + ' Open the draft and press Send in your email app to send it yourself.',
+        notices[1] + ' Ouvrez le brouillon et envoyez-le depuis votre messagerie.',
+      )
+      const body = message.replace(/\r?\n/g, '\r\n') + '\r\n\r\n' + langValue('Reply to ', 'Répondre à ') + email
+      const subject = langValue('AIOS pilot inquiry', 'Demande de pilote AIOS')
+      draft.querySelector('a').href = 'mailto:' + inbox + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
       draft.querySelector('textarea').value = body
     }
     draft.hidden = accepted
@@ -728,10 +601,10 @@ form.onsubmit = async (e) => {
     form.reset()
     if (dialog.open) status.focus()
   } catch {
-    error.textContent = 'We couldn’t confirm your inquiry. Keep a copy and email ' + inbox + ' directly.'
+    localize(error, 'We couldn’t confirm your inquiry. Keep a copy and email ' + inbox + ' directly.', 'Nous n’avons pas pu confirmer votre demande. Conservez une copie et écrivez directement à ' + inbox + '.')
   } finally {
     pending = submit.disabled = false
-    label.textContent = action
+    submitLabel()
     form.email.readOnly = form.message.readOnly = false
   }
 }

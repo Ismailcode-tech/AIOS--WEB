@@ -25,6 +25,15 @@
     'The gauge shows how power use responds to a changing target.',
     'The GPU makes room for incoming requests while batch work continues.',
   ]
+  const frenchCaptions = [
+    ['Inférence', 'Traitement par lots', 'L’inférence reçoit plus de temps processeur pendant que les tâches par lots continuent.'],
+    ['Base de données', 'Mémoire disponible', 'La base de données dispose de davantage de mémoire.'],
+    ['Lectures de la base', 'Sauvegarde', 'Le disque continue de lire les données tandis que les sauvegardes ralentissent.'],
+    ['Requêtes interactives', 'Transfert volumineux', 'Le commutateur traite les requêtes et les transferts de données sur des voies distinctes.'],
+    ['Consommation', 'Objectif', 'La jauge montre comment la consommation évolue lorsque l’objectif change.'],
+    ['Requêtes interactives', 'Traitement par lots', 'Le GPU libère de la capacité pour les requêtes entrantes pendant que les tâches par lots continuent.'],
+  ]
+  const { write: localize } = window.aiosLanguage
   let index = -1,
     project,
     visible = false,
@@ -329,9 +338,10 @@
       index = n
       const [b, e, y, z, a, r] = scenes[n]
       project = camera(b, e, y, z)
-      grab.setAttribute('aria-label', 'Illustration. ' + descriptions[n])
-      grab.querySelector('.key-a').textContent = a
-      grab.querySelector('.key-b').textContent = r
+      const [frA, frB, frDescription] = frenchCaptions[n]
+      localize(grab, 'Illustration. ' + descriptions[n], 'Illustration. ' + frDescription, 'aria-label')
+      localize(grab.querySelector('.key-a'), a, frA)
+      localize(grab.querySelector('.key-b'), r, frB)
       ready = false
       sync()
       shell.style.visibility = 'hidden'
